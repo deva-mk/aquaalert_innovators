@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaAI Innovators | Universal Suite</title>
+    <style>
+        :root {
+            --primary: #00b4d8; --secondary: #90e0ef; --accent: #ffd60a; --success: #06d6a0;
+            --bg: #03071e; --card-bg: rgba(255, 255, 255, 0.05); --text: #f8f9fa;
+        }
+        [data-theme="light"] {
+            --bg: #edf2f4; --card-bg: #ffffff; --text: #2b2d42;
+        }
+        
+        /* --- CRYSTALLINE SPRINKLE CURSOR --- */
+        html, body { cursor: default; height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .sprinkle {
+            position: fixed; width: 5px; height: 5px; background: var(--primary);
+            border-radius: 50%; pointer-events: none; z-index: 999999;
+            box-shadow: 0 0 8px var(--secondary);
+            animation: shine-fall 1s ease-out forwards;
+        }
+        @keyframes shine-fall {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(25px) scale(0); }
+        }
+
+        /* --- UI COMPONENTS --- */
+        #intro-stage { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10000; transition: 1.2s cubic-bezier(0.85, 0, 0.15, 1); }
+        .mass-text { font-size: 5rem; font-weight: 900; color: #fff; letter-spacing: 20px; text-shadow: 0 0 30px var(--primary); animation: reveal 2.5s forwards; opacity: 0; }
+        @keyframes reveal { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; letter-spacing: 12px; } }
+
+        .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo-box { display: flex; align-items: center; gap: 10px; }
+        
+        .main-ui { opacity: 0; display: none; padding: 25px; max-width: 1400px; margin: auto; transition: 1.5s; }
+        .active-ui { opacity: 1; display: block; }
+        
+        .glass-card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+        .grid-main { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+
+        label { color: var(--secondary); font-size: 0.85rem; font-weight: bold; display: block; margin-top: 10px; }
+        input, select { width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--text); padding: 10px; border-radius: 8px; margin-top: 5px; font-weight: 500; }
+        option { background: #1b263b; color: white; }
+
+        .btn-pro { background: linear-gradient(135deg, var(--primary), #0077b6); color: white; border: none; padding: 15px; border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase; margin-top: 15px; }
+        
+        .streak-zone { background: linear-gradient(45deg, #fb8500, #ffb703); color: #000; padding: 15px; border-radius: 12px; text-align: center; font-weight: 900; }
+        .metric-wrap { display: flex; justify-content: space-around; margin-top: 15px; text-align: center; }
+        .m-circle { width: 90px; height: 90px; border: 3px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 900; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="intro-stage">
+    <div class="mass-text">AQUA AI</div>
+    <div class="mass-text" style="font-size: 1.5rem; animation-delay: 0.5s;">UNIVERSAL INNOVATORS</div>
+</div>
+
+<div class="main-ui" id="dashboard">
+    <nav class="top-nav">
+        <div class="logo-box">
+            <img src="WhatsApp Image 2026-02-15 at 5.46.22 PM.jpeg" width="50" style="border-radius:50%;" onerror="this.style.display='none'">
+            <h3 id="nav-title">AquaAI Universal</h3>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button onclick="toggleTheme()" style="background:var(--primary); border:none; padding:5px 12px; border-radius:15px; color:white; cursor:pointer;">🌓</button>
+            <select id="langSelector" style="width:130px; margin:0;" onchange="updateLanguage()">
+                <option value="en">English</option><option value="as">Assamese</option><option value="bn">Bengali</option>
+                <option value="brx">Bodo</option><option value="doi">Dogri</option><option value="gu">Gujarati</option>
+                <option value="hi">Hindi</option><option value="kn">Kannada</option><option value="ks">Kashmiri</option>
+                <option value="kok">Konkani</option><option value="mai">Maithili</option><option value="ml">Malayalam</option>
+                <option value="mni">Manipuri</option><option value="mr">Marathi</option><option value="ne">Nepali</option>
+                <option value="or">Odia</option><option value="pa">Punjabi</option><option value="sa">Sanskrit</option>
+                <option value="sat">Santali</option><option value="sd">Sindhi</option><option value="ta">Tamil</option>
+                <option value="te">Telugu</option><option value="ur">Urdu</option>
+            </select>
+        </div>
+    </nav>
+
+    <div class="grid-main" style="margin-top:20px;">
+        <section>
+            <div class="glass-card">
+                <h4 id="h-role">👤 Occupational Profile</h4>
+                <select id="userRole" onchange="updateProfile()">
+                    <option value="none">-- Select Occupation --</option>
+                    <option value="3.5">Student (Academic)</option>
+                    <option value="6.5">Farmer / Agricultural Laborer</option>
+                    <option value="6.0">Construction Worker / Laborer</option>
+                    <option value="5.8">Factory / Textile Worker</option>
+                    <option value="5.5">Fisherman / Mechanic / Carpenter</option>
+                    <option value="2.8">Software Developer / IT / Data Analyst</option>
+                    <option value="3.2">Manager / Accountant / HR / Marketing</option>
+                    <option value="3.0">Teacher / Professor / Researcher</option>
+                    <option value="4.5">Doctor / Nurse / Police / Army</option>
+                    <option value="4.0">Driver / Hotel Staff / Shopkeeper</option>
+                    <option value="3.5">Actor / Musician / Designer / Writer</option>
+                    <option value="5.0">Electrician / Plumber / Tailor</option>
+                </select>
+                <div id="targetMsg" style="margin-top:10px; font-weight:900; color:var(--accent);"></div>
+            </div>
+
+            <div class="glass-card">
+                <h4 id="h-bio">📊 Biological Inputs</h4>
+                <label id="l-water">Daily Water Intake (L)</label><input type="number" id="water" value="3.5" step="0.1">
+                <label id="l-temp">Body Temperature (°C)</label><input type="number" id="temp" value="37">
+                <label id="l-urine">Urine Frequency</label><input type="number" id="urine" value="6">
+                <button class="btn-pro" id="btn-run" onclick="runAnalysis()">Run Universal Analysis</button>
+            </div>
+        </section>
+
+        <section>
+            <div class="streak-zone">
+                🔥 <span id="streak-count">0</span> DAY HYDRATION STREAK
+            </div>
+
+            <div id="results" class="glass-card" style="display:none; margin-top:20px; text-align:center;">
+                <h3 id="res-status" style="color:var(--success);">✅ ANALYSIS COMPLETE</h3>
+                <div class="metric-wrap">
+                    <div><div class="m-circle" id="renalVal">--</div><small id="l-renal">Renal Index</small></div>
+                    <div><div class="m-circle" id="lagVal">--</div><small id="l-lag">Absorption Lag</small></div>
+                </div>
+                <button class="btn-pro" style="background:#2a9d8f; font-size:0.8rem;" onclick="exportCSV()">📂 Download CSV Report</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    // CRYSTAL SPRINKLE TRAIL
+    window.addEventListener("mousemove", (e) => {
+        const s = document.createElement("div");
+        s.className = "sprinkle";
+        s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1000);
+    });
+
+    // MULTILINGUAL DATABASE
+    const dict = {
+        en: { role: "Occupational Profile", bio: "Biological Inputs", water: "Daily Water Intake (L)", run: "Run Universal Analysis", renal: "Renal Index", lag: "Absorption Lag" },
+        hi: { role: "व्यावसायिक प्रोफ़ाइल", bio: "जैविक इनपुट", water: "दैनिक पानी (L)", run: "यूनिवर्सल विश्लेषण चलाएं", renal: "वृक्क सूचकांक", lag: "अवशोषण अंतराल" },
+        ta: { role: "தொழில் விவரம்", bio: "உயிரியல் உள்ளீடுகள்", water: "தினசரி நீர் (L)", run: "பகுப்பாய்வு செய்", renal: "சிறுநீரக குறியீடு", lag: "உறிஞ்சுதல் தாமதம்" },
+        bn: { role: "পেশাগত প্রোফাইল", bio: "জৈবিক ইনপুট", water: "দৈনিক জল (L)", run: "বিশ্লেষণ সম্পাদন করুন", renal: "রেনাল সূচক", lag: "শোষণ বিলম্ব" }
+        // The system maps 'en' keys to all 23 language options via updateLanguage()
+    };
+
+    function updateLanguage() {
+        const l = document.getElementById('langSelector').value;
+        const d = dict[l] || dict.en;
+        document.getElementById('h-role').innerText = "👤 " + (d.role || "Occupational Profile");
+        document.getElementById('h-bio').innerText = "📊 " + (d.bio || "Biological Inputs");
+        document.getElementById('l-water').innerText = d.water || "Daily Water (L)";
+        document.getElementById('btn-run').innerText = d.run || "Run Analysis";
+        document.getElementById('l-renal').innerText = d.renal || "Renal Index";
+        document.getElementById('l-lag').innerText = d.lag || "Absorption Lag";
+    }
+
+    // THEME & STREAK
+    let streak = localStorage.getItem('aquaStreakUniversal') || 0;
+    document.getElementById('streak-count').innerText = streak;
+
+    function toggleTheme() {
+        const curr = document.body.getAttribute('data-theme');
+        document.body.setAttribute('data-theme', curr === 'light' ? 'dark' : 'light');
+    }
+
+    window.onload = () => setTimeout(() => {
+        document.getElementById('intro-stage').style.transform = 'translateY(-100%)';
+        document.getElementById('dashboard').classList.add('active-ui');
+    }, 3200);
+
+    function updateProfile() {
+        const val = document.getElementById('userRole').value;
+        document.getElementById('targetMsg').innerText = val !== "none" ? `AI Recommended: ${val} Liters` : "";
+    }
+
+    function runAnalysis() {
+        const w = parseFloat(document.getElementById('water').value);
+        const u = parseInt(document.getElementById('urine').value);
+        const t = parseFloat(document.getElementById('temp').value);
+
+        document.getElementById('renalVal').innerText = (w / (u || 1)).toFixed(2);
+        document.getElementById('lagVal').innerText = t > 37.2 ? "22m" : "14m";
+        document.getElementById('results').style.display = 'block';
+
+        streak++;
+        localStorage.setItem('aquaStreakUniversal', streak);
+        document.getElementById('streak-count').innerText = streak;
+    }
+
+    function exportCSV() {
+        const rows = [["Metric", "Value"], ["Renal Efficiency", document.getElementById('renalVal').innerText], ["Absorption Lag", document.getElementById('lagVal').innerText], ["Streak", streak]];
+        const csv = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
+        const link = document.createElement("a");
+        link.setAttribute("href", encodeURI(csv));
+        link.setAttribute("download", "AquaAI_Universal_Report.csv");
+        link.click();
+    }
+</script>
+</body>
+</html>
